@@ -14,3 +14,55 @@ def find_averages_of_subarrays(K, arr):
 
   return result
 ```
+
+# Maximum Sum Subarray of size K
+```
+def max_sub_array_of_size_k(k, arr):
+
+  if arr is None:
+    return None
+
+  globalMax = float('-inf')
+
+  windowStart = 0
+  windowSum = 0
+
+  # Iterate right pointer
+  for end in range(len(arr)):
+
+    windowSum += arr[end]
+
+    # If window is now the size of k...
+    if end >= k - 1:
+      globalMax = max(windowSum, globalMax)
+      windowSum -= arr[windowStart]
+      windowStart += 1
+  
+  return globalMax
+```
+
+# Smallest Subarray with a given sum
+```
+import math
+
+def smallest_subarray_with_given_sum(s, arr):
+  windowStart= 0
+  minSubarray = math.inf
+  windowSum = 0
+
+  for windowEnd in range(len(arr)):
+    windowSum += arr[windowEnd]
+
+    while windowSum >= s:
+      minSubarray = min(minSubarray, (windowEnd - windowStart + 1))
+      windowSum -= arr[windowStart]
+      windowStart += 1
+
+    if minSubarray is 1:
+      return 1
+
+  if minSubarray is math.inf:
+    return 0
+
+  return minSubarray
+```
