@@ -224,3 +224,33 @@ def length_of_longest_substring(arr, k):
 
   return runningMax
 ```
+# Permutations in a String
+Got it on first submission. Used Counter to get occurrences of each letter in pattern. Then, subtract window occurrences from this counts dictionary. If all the counts are equal to 0 and window size is equal to length of pattern, then return True.
+```
+from collections import Counter
+
+def find_permutation(str, pattern):
+
+  if len(pattern) > len(str):
+    return False
+
+  counts = Counter(pattern)
+  windowStart = 0
+
+  for windowEnd in range(len(str)):
+    rightChar = str[windowEnd]
+    if rightChar in counts:
+      counts[rightChar] -= 1
+    
+    # Window size is equal to length of pattern
+    if (windowEnd - windowStart + 1) is len(pattern):
+      if all(count <= 0 for count in counts.values()):
+        return True
+      leftChar = str[windowStart]
+      if leftChar in counts:
+        counts[leftChar] += 1
+      windowStart += 1
+ 
+
+  return False
+```
