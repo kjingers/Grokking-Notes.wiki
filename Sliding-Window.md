@@ -136,3 +136,28 @@ def fruits_into_baskets(fruits):
 
   return runningMax
 ```
+# Longest Substring with Distinct Characters
+Similar to the above 2 problems. Instead of keeping track of the number of occurences, we keep track of the most recent index of each character. Even if past characters are before our window, they will be in the dictionary. So, if they are in our dictionary, we only move windowStart if the index in within our window ( > windowStart).
+```
+def non_repeat_substring(str):
+  if len(str) is 0:
+    return 0
+  
+  windowStart = 0
+  d = {}
+  runningMax = 0
+
+  for windowEnd in range(len(str)):
+    rightChar = str[windowEnd]
+
+    if rightChar in d:
+      windowStart = max(windowStart, d[rightChar] + 1)
+
+    d[rightChar] = windowEnd
+
+    runningMax = max(runningMax, windowEnd - windowStart + 1)
+
+
+  return runningMax
+```
+
