@@ -244,7 +244,7 @@ def find_permutation(str, pattern):
     
     # Window size is equal to length of pattern
     if (windowEnd - windowStart + 1) is len(pattern):
-      if all(count <= 0 for count in counts.values()):
+      if all(count is 0 for count in counts.values()):
         return True
       leftChar = str[windowStart]
       if leftChar in counts:
