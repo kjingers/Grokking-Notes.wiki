@@ -66,3 +66,40 @@ def smallest_subarray_with_given_sum(s, arr):
 
   return minSubarray
 ```
+
+# Longest Substring with maximum k distinct characters
+
+Again, this one uses the basic sliding window template. This time, we use a dictionary to keep track the number of occurrences of each character in our dictionary. The length of the dictionary is the number of unique characters. When value hits 0, we remove it with `del d[key]`. 
+
+```
+def longest_substring_with_k_distinct(str1, k):
+  
+  if len(str1) is 0 or k <= 0:
+    return 0
+
+  d = {}
+  runningMax = 0
+  windowStart, windowEnd = 0, 0
+
+  for windowEnd in range(len(str1)):
+
+    rightChar = str1[windowEnd]
+
+    if rightChar not in d:
+      d[rightChar] = 0
+
+    d[rightChar] += 1
+
+    # If we have more than k distinct chars, then shrink window until we
+    # have k distint chars
+    while len(d) > k:
+      leftChar = str1[windowStart]
+      d[leftChar] -= 1
+      if d[leftChar] is 0:
+        del d[leftChar]
+      windowStart += 1
+      
+    runningMax = max(runningMax, windowEnd - windowStart + 1)
+
+  return runningMax
+```
