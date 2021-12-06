@@ -103,3 +103,36 @@ def longest_substring_with_k_distinct(str1, k):
 
   return runningMax
 ```
+# Fruits into Baskets
+This one is pretty much the exact same as "Longest Substring with k distinct characters" above. In this case, k is the number of baskets which is equal to 2.
+
+```
+def fruits_into_baskets(fruits):
+  if len(fruits) is 0:
+    return 0
+
+  windowStart = 0
+  d = {}
+  runningMax = 0
+
+  for windowEnd in range(len(fruits)):
+
+    rightFruit = fruits[windowEnd]
+
+    if rightFruit not in d:
+      d[rightFruit] = 0
+
+    d[rightFruit] += 1
+
+    while len(d) > 2:
+      leftFruit = fruits[windowStart]
+      d[leftFruit] -= 1
+      if d[leftFruit] is 0:
+        del d[leftFruit]
+      windowStart += 1
+    
+    runningMax = max(runningMax, windowEnd - windowStart + 1)
+      
+
+  return runningMax
+```
