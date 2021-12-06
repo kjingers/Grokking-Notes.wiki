@@ -193,3 +193,34 @@ def length_of_longest_substring(str, k):
 
   return runningMax
 ```
+# Longest Subarray with Ones After Replacement
+Similar to above..
+```
+def length_of_longest_substring(arr, k):
+  windowStart = 0
+  runningMax = 0
+  d = {}
+  d[0] = 0
+  d[1] = 0
+
+  for windowEnd in range(len(arr)):
+
+    rightNum = arr[windowEnd]
+
+    if rightNum not in d:
+      d[rightNum] = 0
+
+    d[rightNum] += 1
+
+    # Shrink window
+    # While window size is greater than numbers of 1s + k...
+    while (windowEnd - windowStart + 1) > (d[1] + k):
+      leftNum = arr[windowStart]
+      d[leftNum] -= 1
+      windowStart += 1
+    
+    runningMax = max(runningMax, windowEnd - windowStart + 1)
+
+
+  return runningMax
+```
