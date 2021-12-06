@@ -161,7 +161,7 @@ def non_repeat_substring(str):
   return runningMax
 ```
 # Longest Substring with Same Letter After Replacement
-Similar to longest substring with k distinct characters. The most occurring character in the window has `max(d.values())` occurrences in the window.
+Similar to longest substring with k distinct characters. The most occurring character in the window has `max(d.values())` occurrences in the window. It might be more efficient to keep a running max of the most occurring character, rather than checking the max of the dictionary every loop.
 ```
 def length_of_longest_substring(str, k):
   
