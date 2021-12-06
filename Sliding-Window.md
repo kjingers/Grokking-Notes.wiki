@@ -160,4 +160,36 @@ def non_repeat_substring(str):
 
   return runningMax
 ```
+# Longest Substring with Same Letter After Replacement
+Similar to longest substring with k distinct characters. The most occurring character in the window has `max(d.values())` occurrences in the window.
+```
+def length_of_longest_substring(str, k):
+  
+  if len(str) is 0:
+    return 0
 
+  windowStart = 0
+  d = {}
+  runningMax = 0
+
+  for windowEnd in range(len(str)):
+
+    rightChar = str[windowEnd]
+
+    if rightChar not in d:
+      d[rightChar] = 0
+
+    d[rightChar] += 1
+
+    while (windowEnd - windowStart + 1) > (max(d.values()) + k):
+      
+      leftChar = str[windowStart]
+      d[leftChar] -= 1
+      if d[leftChar] is 0:
+        del d[leftChar]
+      windowStart += 1
+
+    runningMax = max(runningMax, windowEnd - windowStart + 1)
+
+  return runningMax
+```
