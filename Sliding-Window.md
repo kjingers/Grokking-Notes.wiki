@@ -287,3 +287,32 @@ def find_string_anagrams(str, pattern):
 
   return result_indexes
 ```
+# Smallest Window Containing Substring
+Like above, need to keep track of pattern counts. Once we have all the characters in the substring, keep shrinking the window until we no longer have all the characters.
+```
+from collections import Counter
+
+def find_substring(str, pattern):
+
+  counts = Counter(pattern)
+  windowStart = 0
+  outputString = ""
+
+  for windowEnd in range(len(str)):
+    rightChar = str[windowEnd]
+    if rightChar in counts:
+      counts[rightChar] -= 1
+    
+    # We have all characters in window. Shrink window
+    while all(count <= 0 for count in counts.values()):
+
+      if len(outputString) is 0 or (windowEnd - windowStart + 1) < len(outputString):
+        outputString = str[windowStart : windowEnd + 1]
+      
+      leftChar = str[windowStart];
+      if leftChar in counts:
+        counts[leftChar] += 1
+      windowStart += 1
+  
+  return outputString
+```
