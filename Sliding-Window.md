@@ -254,3 +254,36 @@ def find_permutation(str, pattern):
 
   return False
 ```
+# String Anagrams
+Pretty much the exact same as above, except keep track of starting indexes.
+```
+from collections import Counter
+
+def find_string_anagrams(str, pattern):
+
+  result_indexes = []
+  windowStart = 0
+  counts = Counter(pattern)
+
+  for windowEnd in range(len(str)):
+
+    rightChar = str[windowEnd]
+
+    if rightChar in counts:
+      counts[rightChar] -= 1
+
+
+    # Window is equal to length of str
+    if (windowEnd - windowStart + 1) is len(pattern):
+      if all(count is 0 for count in counts.values()):
+        result_indexes.append(windowStart)
+
+      leftChar = str[windowStart]
+
+      if leftChar in counts:
+        counts[leftChar] += 1
+
+      windowStart += 1
+
+  return result_indexes
+```
