@@ -316,3 +316,27 @@ def find_substring(str, pattern):
   
   return outputString
 ```
+# Word Concatenation
+Not the most efficient solution, but was accepted on leetcode. 
+```
+from collections import Counter
+
+def find_word_concatenation(str, words):
+
+  result_indices = []
+  counts = Counter(words)
+  wordLen = len(words[0])
+  totalLen = wordLen * len(words)
+
+  for i in range(len(str)):
+    d = dict(counts)
+    for j in range(i, i + totalLen, wordLen):
+      s = str[j:j+wordLen]
+      if s in d:
+        d[s] -= 1
+    if all(count is 0 for count in d.values()):
+      result_indices.append(i)
+
+    
+  return result_indices
+```
