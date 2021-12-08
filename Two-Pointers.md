@@ -34,3 +34,28 @@ def remove_duplicates(arr):
 
   return nextNum
 ```
+# Squaring a Sorted Array
+Since the largest square can be on the left (negative) or right, we use two pointers starting from each end. While left < right, we compare the squares and put the larger one in the largest index in the output array.
+
+```
+def make_squares(arr):
+
+  squares = [0 for _ in range(len(arr))]
+  left, right = 0, len(arr) - 1
+  squareIdx = len(arr) - 1
+
+  while left < right:
+    leftSquare = arr[left] * arr[left]
+    rightSquare = arr[right] * arr[right]
+
+    if leftSquare > rightSquare:
+      squares[squareIdx] = leftSquare
+      left += 1
+    else:
+      squares[squareIdx] = rightSquare
+      right -= 1
+      
+    squareIdx -= 1
+  
+  return squares
+```
