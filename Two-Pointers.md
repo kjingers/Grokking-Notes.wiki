@@ -90,3 +90,38 @@ def search_triplets(arr):
 
   return triplets
 ```
+# Triplet Sum Close to Target
+Similar to above, where outer loop from index 0 to `len(array) - 1`. The only idfference is we keep track of the current smallest diff and the current sum corresponding to the smallest diff. That way, if we get a triplet with the same smallest diff, we check to see if the sum is smaller.
+```
+import math
+
+def triplet_sum_close_to_target(arr, target_sum):
+  n = len(arr)
+  runningSum = math.inf
+  runningDiff = math.inf
+  arr.sort()
+
+  for i in range(n):
+    if i > 0 and arr[i] is arr[i-1]:
+      continue
+    
+    l = i + 1
+    r = n - 1
+    while l < r:
+      curSum = arr[i] + arr[l] + arr[r]
+      diff = abs(target_sum - curSum)
+
+      if diff is runningDiff and curSum < runningSum:
+        runningSum = curSum
+      elif diff < runningDiff:
+        runningSum = curSum
+        runningDiff = diff
+      
+      if curSum <= target_sum:
+        l += 1
+      else:
+        r -= 1
+
+
+  return runningSum
+```
