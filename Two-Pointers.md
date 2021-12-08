@@ -60,7 +60,7 @@ def make_squares(arr):
   return squares
 ```
 # Triplet Sum to Zero
-First must sort the array. The outer loop loops from index 0 to len(arr). At each index, we make `-1 * arr[i]` the target, and essentially do two sum on the rest of the array to the right of i. They key here is to avoid dumplicates by skipping i if `arr[i] == arr[i-1]`, or l if 1a[l] == arr[l-1]` after we found a match and increment l.
+First must sort the array. The outer loop loops from index 0 to len(arr). At each index, we make `-1 * arr[i]` the target, and essentially do two sum on the rest of the array to the right of i. They key here is to avoid dumplicates by skipping i if `arr[i] == arr[i-1]`, or l if `a[l] == arr[l-1]` after we found a match and increment l.
 ```
 def search_triplets(arr):
   triplets = []
