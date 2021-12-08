@@ -19,3 +19,18 @@ def pair_with_targetsum(arr, target_sum):
       
   return [-1, -1]
 ```
+# Remove Duplicates from Sorted Array in Place
+Use a left pointer to point to the position for the non duplicate number. The right pointer just loops from 1 to `len(arr)`
+```
+def remove_duplicates(arr):
+
+  nextNum = 1
+
+  for i in range(1, len(arr)):
+
+    if arr[nextNum - 1] is not arr[i]:
+      arr[nextNum] = arr[i]
+      nextNum += 1
+
+  return nextNum
+```
