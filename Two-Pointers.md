@@ -183,3 +183,25 @@ def find_subarrays(arr, target):
   return result
 ```
 # Dutch National Flag Problem
+Have a `low` pointer that points to the place for the next 0, and a `high` pointer that points to the place for the next 2. Then loop `i` while `i <= high`, moving 0s to low pointer and moving 2s to the high pointer - and incrementing / decrementing accordingly.
+```
+def dutch_flag_sort(arr):
+
+  n = len(arr)
+  low, high = 0, n - 1
+  i = 0
+
+  while i <= high:
+
+    if arr[i] is 0:
+      arr[low], arr[i] = arr[i], arr[low]
+      i += 1
+      low += 1
+    elif arr[i] is 2:
+      arr[high], arr[i] = arr[i], arr[high]
+      high -= 1
+    else:
+      i += 1
+
+  return arr
+```
