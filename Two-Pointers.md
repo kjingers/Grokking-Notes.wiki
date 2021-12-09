@@ -156,3 +156,5 @@ def triplet_with_smaller_sum(arr, target):
       
   return count
 ```
+# Subarrays with Product Less than Target
+This is actually a sliding window problem. The trick here is to avoid duplicate subarrays, we use a deque.appendleft to only add subarrays where arr[right] is the right most value.
