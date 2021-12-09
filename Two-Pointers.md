@@ -125,3 +125,34 @@ def triplet_sum_close_to_target(arr, target_sum):
 
   return runningSum
 ```
+# Triplet with Smaller Sum
+Similar to above. This time, once we get a sum less than target, we add `r - l` to target, since right can point to any number between itself and left to still get a sum smaller than target
+
+```
+def triplet_with_smaller_sum(arr, target):
+  count = 0
+
+  n = len(arr)
+  arr.sort()
+
+  for i in range(n):
+
+    if i > 0 and arr[i] is arr[i-1]:
+      continue
+
+    l = i + 1
+    r = n - 1
+
+    while l < r:
+      curSum = arr[i] + arr[l] + arr[r]
+
+      if curSum < target:
+        count += r - l
+        l += 1
+        while arr[l] is arr[l - 1]:
+          l += 1
+      else:
+        r -= 1
+      
+  return count
+```
