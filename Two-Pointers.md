@@ -246,6 +246,46 @@ def search_quadruplets(arr, target):
 
 
   return quadruplets
+```
+# Backspace Compare
+Definitely need to do this one again.
+```
+def getNextChar(str, index):
+  backspaceCount = 0
+  while index >= 0:
+    if str[index] is '#':
+      backspaceCount += 1
+    elif backspaceCount > 0:
+      backspaceCount -= 1
+    else:
+      break
+    index -= 1
+  return index
 
 
+def backspace_compare(str1, str2):
+
+  i1 = len(str1) - 1
+  i2 = len(str2) - 1
+
+  while i1 >= 0 or i2 >= 0:
+    next1 = getNextChar(str1, i1)
+    next2 = getNextChar(str2, i2)
+
+    # Both strings finished
+    if next1 < 0 and next2 < 0:
+      return True
+    # Only of the Strings finished
+    elif next1 < 0 or next1 < 0:
+      return False
+    elif str1[next1] != str2[next2]:
+      return False
+
+    i1 = next1 - 1
+    i2 = next2 - 1
+
+
+
+
+  return True
 ```
