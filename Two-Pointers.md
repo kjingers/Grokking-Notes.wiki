@@ -205,3 +205,47 @@ def dutch_flag_sort(arr):
 
   return arr
 ```
+# Quadruple Sum to Target
+Similar to Triplet Sum to Target. Only addition is we have another outer loop `j` before running `twoSum` on the remaining array.
+
+```
+def twoSum(arr, target, first, second, quadruplets):
+  left = second + 1
+  right = len(arr) - 1
+
+  while left < right:
+    curSum = arr[first] + arr[second] + arr[left] + arr[right]
+
+    if target == curSum:
+      quadruplets.append([arr[first], arr[second], arr[left], arr[right]])
+      left += 1
+      while left < right and arr[left] == arr[left - 1]:
+        left += 1
+
+    elif curSum < target:
+      left += 1
+
+    else:
+      right -= 1
+
+def search_quadruplets(arr, target):
+  quadruplets = []
+  arr.sort()
+
+  for i in range(len(arr) - 3):
+
+    if i > 0 and arr[i] == arr[i-1]:
+      continue
+
+    for j in range(i + 1, len(arr) - 2):
+
+      if j > i + 1 and arr[j] == arr[j - 1]:
+        continue
+
+      twoSum(arr, target, i, j, quadruplets)
+
+
+  return quadruplets
+
+
+```
