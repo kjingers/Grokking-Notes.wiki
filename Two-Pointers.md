@@ -158,3 +158,27 @@ def triplet_with_smaller_sum(arr, target):
 ```
 # Subarrays with Product Less than Target
 This is actually a sliding window problem. The trick here is to avoid duplicate subarrays, we use a deque.appendleft to only add subarrays where arr[right] is the right most value.
+```
+from collections import deque
+
+def find_subarrays(arr, target):
+  result = []
+  left = 0
+  product = 1
+
+  for right in range(len(arr)):
+    product *= arr[right]
+
+    while product >= target and left < right:
+      product /= arr[left]
+      left += 1
+    
+    # To avoid duplication, we will go through all subarrays where arr[right] is the
+    # right-most value
+    queue = deque()
+    for i in range(right, left - 1, -1):
+      queue.appendleft(arr[i])
+      result.append(list(queue))
+
+  return result
+```
