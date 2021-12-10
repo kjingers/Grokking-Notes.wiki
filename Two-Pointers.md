@@ -289,3 +289,45 @@ def backspace_compare(str1, str2):
 
   return True
 ```
+# Minimum Window Sort
+
+```
+import math
+
+def shortest_window_sort(arr):
+
+  n = len(arr)
+
+  if n <= 1:
+    return 0
+
+  
+  left = 0
+  right = n - 1
+
+  while left < n - 1 and arr[left+1] >= arr[left]:
+    left += 1
+
+  if left == n - 1:
+    return 0
+
+  while right > 0 and arr[right-1] <= arr[right]:
+    right -= 1
+
+  subarrayMax = -math.inf
+  subarrayMin = math.inf
+
+  for i in range(left, right + 1):
+    subarrayMax = max(subarrayMax, arr[i])
+    subarrayMin = min(subarrayMin, arr[i])
+
+  while left > 0 and arr[left-1] > subarrayMin:
+    left -= 1
+  
+  while right < n-1 and arr[right + 1] < subarrayMax:
+    right += 1
+
+  return right - left + 1
+
+
+```
