@@ -52,3 +52,45 @@ def calculate_cycle_length(slow):
       break
   return cycle_length
 ```
+# Find Start of Cycle
+First, find the length of the cycle `K` like above. Then, with two new pointers p1 and p2, move one of them (p2) ahead `K` nodes. Next, increment `p1` and `p2` in a loop until they are the same. This will be the start of the cycle.
+```
+def find_cycle_length(slow):
+  cycleLength = 0
+
+  p = slow
+
+  while True:
+    p = p.next
+    cycleLength += 1
+    if p == slow:
+      break
+  
+  return cycleLength
+
+
+def find_cycle_start(head):
+  fast = head
+  slow = head
+
+  while fast is not None and slow is not None:
+    fast = fast.next.next
+    slow = slow.next
+
+    if fast == slow:
+      break
+    
+  cycleLength = find_cycle_length(slow)
+
+  p1 = head
+  p2 = head
+
+  for _ in range(cycleLength):
+    p2 = p2.next
+  
+  while p1 is not p2:
+    p1 = p1.next
+    p2 = p2.next
+  
+  return p1
+```
