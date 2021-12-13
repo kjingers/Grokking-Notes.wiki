@@ -94,3 +94,46 @@ def find_cycle_start(head):
   
   return p1
 ```
+
+# Happy Number
+Square sum of a number's digits either loops or goes to 1. Use fast and slow pointer method to check if looping. If looped, check if value is 1 to determine if happy number or not
+```
+def find_cycle_length(slow):
+  cycleLength = 0
+
+  p = slow
+
+  while True:
+    p = p.next
+    cycleLength += 1
+    if p == slow:
+      break
+  
+  return cycleLength
+
+
+def find_cycle_start(head):
+  fast = head
+  slow = head
+
+  while fast is not None and slow is not None:
+    fast = fast.next.next
+    slow = slow.next
+
+    if fast == slow:
+      break
+    
+  cycleLength = find_cycle_length(slow)
+
+  p1 = head
+  p2 = head
+
+  for _ in range(cycleLength):
+    p2 = p2.next
+  
+  while p1 is not p2:
+    p1 = p1.next
+    p2 = p2.next
+  
+  return p1
+```
