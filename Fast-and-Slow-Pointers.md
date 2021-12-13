@@ -137,3 +137,16 @@ def find_cycle_start(head):
   
   return p1
 ```
+# Middle of the Linked List
+Just use a fast and slow pointer. When fast pointer finishes, slow pointer points to middle.
+```
+def find_middle_of_linked_list(head):
+  slow = head
+  fast = head
+
+  while fast and fast.next:
+    slow = slow.next
+    fast = fast.next.next
+
+  return slow
+```
