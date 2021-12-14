@@ -150,3 +150,53 @@ def find_middle_of_linked_list(head):
 
   return slow
 ```
+# Palindrome Linked List
+```
+def reverse(head):
+  prev = None
+
+  while head is not None:
+    next = head.next
+    head.next = prev
+    prev = head
+    head = next
+
+  return prev
+
+def printList(head):
+  copy = head
+  while copy is not None:
+    print(copy.value, end=" -> ")
+    copy = copy.next
+  print("None")
+  return
+
+def is_palindromic_linked_list(head):
+
+  slow, fast = head, head
+  isPalindrome = True
+
+  # Find middle
+  while fast is not None and fast.next is not None:
+    fast = fast.next.next
+    slow = slow.next
+
+
+  # Reverse Second Half
+  reversed_head = reverse(slow)
+  reversed_head_copy = reversed_head
+  
+  #Compare First half with reversed second half
+  while reversed_head is not None and head is not None:
+
+    if head.value != reversed_head.value:
+      isPalindrome = False
+
+    reversed_head = reversed_head.next
+    head = head.next
+
+  # Reverse it back
+  reverse(reversed_head_copy)
+
+  return isPalindrome
+```
