@@ -43,3 +43,43 @@ def merge(intervals):
 
   return merged
 ```
+# Insert Interval
+I got the correct answer by first inserting the new interval into the liast of intervals based on start. Then merging with the same algo above. I guess I assumed the existing interval ay not have already been merged.
+
+The solution first skips all intervals that end before the new interval starts (go ahead and append them to output). Once we found an overlapping one, we update our new interval to have the minimum start value between the two intervals and maximum end between the two. Keep doing this what the new interval has an end that is greater than the current intervals start. 
+
+```
+def insert(intervals, new_interval):
+  merged = []
+  #if new_interval.start <= intervales[0].start:
+  original_len = len(intervals)
+
+
+  for i in range(len(intervals)):
+    if new_interval[0] <= intervals[i][0]:
+      intervals.insert(i, new_interval)
+      break
+
+  # New Interval start is greater than all other starts
+  # So, need to append to end
+  if original_len == len(intervals):
+    intervals.append(new_interval)
+  
+  # Now Merge
+  start = intervals[0][0]
+  end = intervals[0][1]
+
+  for i in range(len(intervals)):
+    curr_interval = intervals[i]
+    if end >= curr_interval[0]:
+      end = max(end, curr_interval[1])
+    else:
+      merged.append([start, end])
+      start = curr_interval[0]
+      end = curr_interval[1]
+
+  merged.append([start, end])
+
+  return merged
+
+```
