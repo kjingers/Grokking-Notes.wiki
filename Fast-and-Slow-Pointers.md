@@ -241,7 +241,7 @@ def reorder(head):
   return
 ```
 # Cycle in Circular Array
-Solution is not too difficult. For this we check if there is a loop starting from each index from 0 to len(arr). Just like normal, loop is when slow = fast at some point. The only other checks we have, is we need to make sure the direction of each index is the same as the starting one.
+Solution is not too difficult. For this we check if there is a loop starting from each index from 0 to len(arr). Just like normal, loop is when slow = fast at some point. The only other checks we have, is we need to make sure the direction of each index is the same as the starting one. Can improve time complexity to O(n), by keeping track of visited indices. Can probably do this with dictionary where `d[index] = 1 for visited.
 ```
 def next_index(arr, idx, direction):
 
