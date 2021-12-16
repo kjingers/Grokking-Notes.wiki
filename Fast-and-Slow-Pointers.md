@@ -240,3 +240,44 @@ def reorder(head):
 
   return
 ```
+# Cycle in Circular Array
+Solution is not too difficult. For this we check if there is a loop starting from each index from 0 to len(arr). Just like normal, loop is when slow = fast at some point. The only other checks we have, is we need to make sure the direction of each index is the same as the starting one.
+```
+def next_index(arr, idx, direction):
+
+  if direction != (arr[idx] >= 0):
+    return -1
+
+  next_index = (idx + arr[idx]) % len(arr)
+
+  if next_index == idx:
+    return -1
+
+  return next_index
+ 
+def circular_array_loop_exists(arr):
+
+  # Loop through Each Index with Fast and Slow
+  # Pointers to check if loop.
+
+  for i in range(len(arr)):
+    slow = i
+    fast = i
+
+    # Positive is forward, Negtive is backward
+    direction = arr[i] >= 0
+
+    while True:
+
+      slow = next_index(arr, slow, direction)
+      fast = next_index(arr, fast, direction)
+      fast = next_index(arr, fast, direction)
+
+      if slow == -1 or fast == -1 or slow == fast:
+        break
+
+    if slow != -1 and slow == fast:
+      return True
+  
+  return False
+```
