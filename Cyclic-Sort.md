@@ -1,5 +1,5 @@
 # Cyclic Sort
-Iterate through the list. If the current number is not in it's correct index, then swap it with the number in it's correct index. Only move on to the next index once you have the correct number in the current index.
+Iterate through the list. If the current number is not in it's correct index, then swap it with the number in it's correct index. Only move on to the next index once you have the correct number in the current index. If the number is missing for a given index, it will eventually get filled with the number `n`, since all other number will be swapped with their correct index. The number `n` is the only one that can't be.
 ```
 def cyclic_sort(nums):
 
