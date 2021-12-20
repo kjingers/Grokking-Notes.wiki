@@ -109,3 +109,25 @@ def find_corrupt_numbers(nums):
 
   return []
 ```
+# Find the Smallest Missing Positive Number
+Similar to above. We want to put positive numbers (1, 2, 3...) into indices: 0, 1, 2.... So that means, we must skip numbers that are <= 0, or numbers that are >= len(nums)
+```
+def find_first_smallest_missing_positive(nums):
+  i = 0
+
+  while i < len(nums):
+    j = nums[i] - 1
+    if j < 0:
+      i += 1
+      continue
+    elif (j <= (len(nums) - 1)) and nums[i] != nums[j]:
+      nums[i], nums[j] = nums[j], nums[i]
+    else:
+      i += 1
+
+  for i in range(len(nums)):
+    if i != (nums[i] - 1):
+      return (i + 1)
+  
+  return -1
+```
