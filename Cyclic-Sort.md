@@ -117,10 +117,9 @@ def find_first_smallest_missing_positive(nums):
 
   while i < len(nums):
     j = nums[i] - 1
-    if j < 0:
+    if (j < 0) or (j >= len(nums)):
       i += 1
-      continue
-    elif (j <= (len(nums) - 1)) and nums[i] != nums[j]:
+    elif nums[i] != nums[j]:
       nums[i], nums[j] = nums[j], nums[i]
     else:
       i += 1
