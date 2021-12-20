@@ -130,3 +130,33 @@ def find_first_smallest_missing_positive(nums):
   
   return -1
 ```
+# Find First K Missing Positive Numbers
+Similar to above. The tricky things is we need to keep track of numbers that are >= len(nums). We cannot sort these to the correct index, but they cannot be counted as "missing". So, once we sort as normal, we iterate through and add to missing numbers array, but also adding the numbers in those indices to a set. Once finished adding all the missing numbers from our array, we iterate from `len(n) + 1` and add to missingNums array if the number doesn't exist in our `extraNums` set.
+```
+def find_first_k_missing_positive(nums, k):
+  missingNumbers = []
+  i = 0
+  n = len(nums)
+
+  while i < n:
+    j = nums[i] - 1
+    if (j >= 0) and (j < n) and (nums[i] != nums[j]):
+      nums[i], nums[j] = nums[j], nums[i]
+    else:
+      i += 1
+
+  extraNums = set()
+
+  for i in range(n):
+    if nums[i] != (i + 1):
+      if len(missingNumbers) < k:
+        missingNumbers.append(i + 1)
+        extraNums.add(nums[i])
+
+  i = 1
+  while len(missingNumbers) < k:
+    candidateNumber = i + n
+    if candidateNumber not in extraNums:
+      missingNumbers.append(candidateNumber)
+    i += 1
+```
