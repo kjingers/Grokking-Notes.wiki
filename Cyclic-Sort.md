@@ -55,6 +55,8 @@ def find_missing_numbers(nums):
 ```
 # Find Duplicate Number
 In this problem, there is only one duplicate number, but it can be duplicated multiple times. So, we follow above, but can return if we cannot get the correct number in the current index (`nums[i] == nums[j]`, but `nums[i] - 1 != i`
+
+To solve without modifying the input array and O(1) space, we can use fast and slow pointers too.
 ```
 def find_duplicate(nums):
   i = 0
