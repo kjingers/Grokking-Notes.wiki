@@ -139,3 +139,37 @@ def min_meeting_rooms(meetings):
   
   return maxrooms
 ```
+# Max CPU Load
+Very similar to "Minimum Meetings Rooms" above. Except instead of keeping track of the max size of the head, we keep track of the max cpu_load at any given time.
+```
+from heapq import *
+
+
+class job:
+  def __init__(self, start, end, cpu_load):
+    self.start = start
+    self.end = end
+    self.cpu_load = cpu_load
+
+  def __lt__(self, other):
+    return self.end < other.end
+
+def find_max_cpu_load(jobs):
+  
+  minHeap = []
+  maxLoad = 0
+  curLoad = 0
+
+  jobs.sort(key=lambda x: x.start)
+
+  for job in jobs:
+    while len(minHeap) > 0 and minHeap[0].end <= job.start:
+      stopped = heappop(minHeap)
+      curLoad -= stopped.cpu_load
+    
+    heappush(minHeap, job)
+    curLoad += job.cpu_load
+    maxLoad = max(maxLoad, curLoad)
+
+  return maxLoad
+```
