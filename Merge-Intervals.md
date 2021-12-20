@@ -173,3 +173,51 @@ def find_max_cpu_load(jobs):
 
   return maxLoad
 ```
+# Employee Free Time
+Trick problem (leetcode hard). The solution here creates a new `EmployeeInterval` class, which contains an interval, along with the employeeIndex and intervalIndex. This is so we can store all this information in the heap. Then When we pop the smalled start time, we know which employee to push the next interval. And also, we can check whether that employee has any more intervals from the schedule to push.
+```
+from __future__ import print_function
+from heapq import *
+
+class Interval:
+    def __init__(self, start, end):
+        self.start = start
+        self.end = end
+
+    def print_interval(self):
+        print("[" + str(self.start) + ", " + str(self.end) + "]", end='')
+
+class EmployeeInterval:
+    def __init__(self, interval, employeeIndex, intervalIndex):
+        self.interval = interval
+        self.employeeIndex = employeeIndex
+        self.intervalIndex = intervalIndex
+    
+    def __lt__(self, other):
+        return self.interval.start < other.interval.start
+
+
+def find_employee_free_time(schedule):
+    result = []
+    minHeap = []
+
+    for i in range(len(schedule)):
+        heappush(minHeap, EmployeeInterval(schedule[i][0], i, 0))
+
+    previousInterval = minHeap[0].interval
+
+    while minHeap:
+        top = heappop(minHeap)
+
+        if top.interval.start > previousInterval.end:
+            result.append(Interval(previousInterval.end, top.interval.start))
+            previousInterval = top.interval
+        else:
+            if top.interval.end > previousInterval.end:
+                previousInterval = top.interval
+        
+        if len(schedule[top.employeeIndex]) > top.intervalIndex + 1:
+            heappush(minHeap, EmployeeInterval(schedule[top.employeeIndex][top.intervalIndex + 1], top.employeeIndex, top.intervalIndex + 1))
+
+    return result
+```
