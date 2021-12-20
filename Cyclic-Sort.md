@@ -90,3 +90,22 @@ def find_all_duplicates(nums):
 
   return duplicateNumbers
 ```
+# Finding the Corrupt Pair
+Very similar to above. We do the same thing, and return but the duplicate number and index (which is the number that got corrupted)
+```
+def find_corrupt_numbers(nums):
+  i = 0
+
+  while i < len(nums):
+    j = nums[i] - 1
+    if nums[i] != nums[j]:
+      nums[i], nums[j] = nums[j], nums[i]
+    else:
+      i += 1
+
+  for i in range(len(nums)):
+    if i != nums[i] - 1:
+      return [nums[i], (i + 1)]
+
+  return []
+```
