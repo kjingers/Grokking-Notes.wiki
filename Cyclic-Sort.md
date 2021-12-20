@@ -30,3 +30,26 @@ def cyclic_sort(nums):
 
   return nums
 ```
+# Find All Missing Numbers
+Similar to "Find Missing Number" above. Except we add all missing numbers. Cyclic sort works, because if the number for a given index doesn't exist, we eventually iterate to the next index once the number in the current index is a duplicate (`nums[i] == nums[j]`)
+```
+def find_missing_numbers(nums):
+  missingNumbers = []
+  i = 0
+  n = len(nums)
+
+  print(nums)
+  while i < n:
+    j = nums[i] - 1
+    if nums[i] != nums[j]:
+      nums[i], nums[j] = nums[j], nums[i]
+    else:
+      i += 1
+  print(nums)
+
+  for i in range(n):
+    if i != (nums[i] - 1):
+      missingNumbers.append(i + 1)
+
+  return missingNumbers
+```
