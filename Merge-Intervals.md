@@ -108,3 +108,34 @@ def merge(intervals_a, intervals_b):
 
   return result
 ```
+# Minimum Meeting Rooms
+We need to keep track of the end times for all meetings currently in rooms. As we iterate though the meetings, we remove all meetings in the heap with an end time that's  less than or equal to the current meetings start time. Then we push the current meeting. We keep track of the max heap size, as that will be the number of rooms needed.
+```
+from heapq import *
+
+
+class Meeting:
+  def __init__(self, start, end):
+    self.start = start
+    self.end = end
+
+  def __lt__(self, other):
+    return self.end < other.end
+
+def min_meeting_rooms(meetings):
+  minheap = []
+  maxrooms = 0
+
+  meetings.sort(key=lambda x: x.end)
+
+  for meeting in meetings:
+
+    while len(minheap) > 0 and minheap[0].end <= meeting.start:
+      heappop(minheap)
+    
+    heappush(minheap, meeting)
+
+    maxrooms = max(maxrooms, len(minheap))
+  
+  return maxrooms
+```
