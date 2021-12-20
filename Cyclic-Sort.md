@@ -70,3 +70,23 @@ def find_duplicate(nums):
     else:
       i += 1
 ```
+# Find All Duplicate Numbers
+Very similar to above. Except after sorting, we loop though and append any number that isn't in the correct index.
+```
+def find_all_duplicates(nums):
+  duplicateNumbers = []
+  i = 0
+
+  while i < len(nums):
+    j = nums[i] - 1
+    if nums[i] != nums[j]:
+      nums[i], nums[j] = nums[j], nums[i]
+    else:
+      i += 1
+
+  for i in range(len(nums)):
+    if nums[i] != (i + 1):
+      duplicateNumbers.append(nums[i])
+
+  return duplicateNumbers
+```
