@@ -53,3 +53,18 @@ def find_missing_numbers(nums):
 
   return missingNumbers
 ```
+# Find Duplicate Number
+In this problem, there is only one duplicate number, but it can be duplicated multiple times. So, we follow above, but can return if we cannot get the correct number in the current index (`nums[i] == nums[j]`, but `nums[i] - 1 != i`
+```
+def find_duplicate(nums):
+  i = 0
+
+  while i < len(nums):
+    j = nums[i] - 1
+    if nums[i] != nums[j]:
+      nums[i], nums[j] = nums[j], nums[i]
+    elif i != (nums[i] - 1):
+      return nums[i]
+    else:
+      i += 1
+```
