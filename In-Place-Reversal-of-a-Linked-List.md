@@ -19,6 +19,8 @@ Then, reverse nodes from position p to position q (q - p + 1 nodes). After rever
 
 Lastly, connect the first part and second part with the sublist accordingly.
 
+For related questions, we can call this function multiple times with different values of p and q.
+
 ```
 # p and q are positions
 def reverse_sub_list(head, p, q):
