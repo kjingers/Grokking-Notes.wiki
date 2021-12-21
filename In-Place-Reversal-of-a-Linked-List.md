@@ -73,3 +73,51 @@ def reverse_sub_list(head, p, q):
   
   return head
 ```
+# Reverse every K-element Sub-List
+Similar to above. Except we loop forever and break when current is None. Have to keep track of `end_of_previous` and `end_of_sublist` each loop so that we can make the appropriate links after reversing sublist.
+```
+def reverse_every_k_elements(head, k):
+  
+  if k <= 1 or head is None:
+    return head
+  
+  previous = None
+  current = head
+
+  # Loop Forver (until we break)
+  while True:
+    # Save off last node of previous section
+    # and end of current sub-list (once reversed)
+    head.print_list()
+    last_of_previous = previous
+    last_of_sublist = current
+
+    i = 0
+
+    # Reverse the sublist of length k
+    while current is not None and i < k:
+      next = current.next
+      current.next = previous
+      previous = current
+      current = next
+      i += 1
+    
+    # Connect Previous Section to Sublist
+    # If Sublist started with head, then set head
+    if last_of_previous is not None:
+      last_of_previous.next = previous
+    else:
+      head = previous
+
+    # Connect end of sublist to next section
+    last_of_sublist.next = current
+
+    # If no more nodes (current loop ended at None)
+    if current is None:
+      break
+
+    # Set previous for next loop
+    previous = last_of_sublist
+
+  return head
+```
