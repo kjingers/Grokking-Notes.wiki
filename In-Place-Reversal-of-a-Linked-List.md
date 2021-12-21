@@ -165,3 +165,37 @@ def reverse_alternate_k_elements(head, k):
   return head
 
 ```
+# Rotate a Linked List
+A little different than other reversing problems. Instead, we just have to skip `length - rotations` nodes, and set the head and last_node accordingly.
+```
+def rotate(head, rotations):
+  
+  if head is None or head.next is None or rotations < 1:
+    return head
+
+  last_node = head
+  list_length = 1
+  # Get length of list
+  while last_node.next is not None:
+    last_node = last_node.next
+    list_length += 1
+
+  # No need to do more than list_length rotations
+  rotations %= list_length
+
+  # Go ahead connect last node to head to make circular list
+  last_node.next = head
+
+  last_of_rotated = head
+  skip_length = list_length - rotations
+  # Now need to get new last node and new head
+  for i in range(skip_length - 1):
+    last_of_rotated = last_of_rotated.next
+
+  # Set the new head
+  # Set the last skipped node's next to None
+  head = last_of_rotated.next
+  last_of_rotated.next = None
+
+  return head
+```
