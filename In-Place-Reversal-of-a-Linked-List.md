@@ -121,3 +121,47 @@ def reverse_every_k_elements(head, k):
 
   return head
 ```
+# Reverse Alternating k-element Sublists
+Very similar to above, except after reversing, skip k nodes. Also, makes more sense to use `while current is not None` instead of `while True`
+```
+def reverse_alternate_k_elements(head, k):
+  if head is None or k <= 1:
+    return head
+
+  previous = None
+  current = head
+
+  while current is not None:
+    # Store Last Node of Previous Section
+    # Store Last Node of Sublist
+    last_of_previous = previous
+    last_of_sublist = current
+
+    i = 0
+    # Reverse k nodes
+    while current is not None and i < k:
+      next = current.next
+      current.next = previous
+      previous = current
+      current = next
+      i += 1
+
+    # Connect previous section to sublist
+    if last_of_previous is None:
+      head = previous
+    else:
+      last_of_previous.next = previous
+    
+    # Connect sublist to next section
+    last_of_sublist.next = current
+
+    i = 0
+    # Skip k nodes
+    while current is not None and i < k:
+      previous = current
+      current = current.next
+      i += 1
+
+  return head
+
+```
