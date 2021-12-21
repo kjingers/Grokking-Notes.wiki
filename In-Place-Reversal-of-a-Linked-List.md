@@ -11,3 +11,63 @@ def reverse(head):
     head = next
   return prev
 ```
+
+# Reverse a Sublist
+First need to skip to position `p` (skip `p-1` Nodes). Keep track of the end of the first part, node at position p (becomes end of sublist). 
+
+Then, reverse nodes from position p to position q (q - p + 1 nodes). After reversal, current becomes the beginning of second part, and prev becomes to beginning of the sublist. 
+
+Lastly, connect the first part and second part with the sublist accordingly.
+
+```
+# p and q are positions
+def reverse_sub_list(head, p, q):
+
+  # Cannot Reverse a sublist with length <= 1
+  if q <= p:
+    return head
+
+  current = head
+  prev = None
+  i = 0
+
+  # Skip First p-1 Nodes
+  while current is not None and i < (p - 1):
+    prev = current
+    current = current.next
+    i += 1
+
+  # Save End of the first part and Beginning of sublist, 
+  # which will become the end
+  end_of_first_part = prev
+  end_of_sublist = current
+
+
+  # Reverse the sublist of length (q - p) + 1
+  i = 0
+  next = None
+
+  while current is not None and i < ((q - p) + 1):
+    next = current.next
+    current.next = prev
+    prev = current
+    current = next
+    i += 1
+  
+  # Prev is now the beginning of sublist
+  # Current is the first node after the sublist
+  beginning_of_sublist = prev
+  beginning_of_second_part = current
+
+  # Set end_of_sublist's next to the next part
+  end_of_sublist.next = beginning_of_second_part
+
+  # If end_of_first_part is None, then the reversal starts with
+  # the head (p = 1)
+  if end_of_first_part is not None:
+    end_of_first_part.next = beginning_of_sublist
+  else:
+    head = beginning_of_sublist
+  
+  return head
+```
