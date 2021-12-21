@@ -56,3 +56,36 @@ def traverse(root):
 
   return result
 ```
+# Zigzag Traversal
+Similar to above. We will have a `leftToRight` boolen to keep track of whether we are prining in order or not for the current level. Also, we will use a `deque()` for the level, so that we can `appendleft` when `leftToRight` is False. Then we append to the result list by: `result.append(list(currentLevel))`
+```
+def traverse(root):
+  result = []
+  queue = deque()
+
+  if root is None:
+    return None
+
+  queue.append(root)
+  leftToRight = True
+
+  while queue:
+    currentSize = len(queue)
+    currentLevel = deque()
+    for _ in range(currentSize):
+      temp = queue.popleft()
+
+      if temp.left:
+        queue.append(temp.left)
+
+      if temp.right:
+        queue.append(temp.right)
+
+      if leftToRight:
+        currentLevel.append(temp.val)
+      else:
+        currentLevel.appendleft(temp.val)
+      
+    result.append(list(currentLevel))
+    leftToRight = not leftToRight
+```
