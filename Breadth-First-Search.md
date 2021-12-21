@@ -28,3 +28,31 @@ def traverse(root):
 
   return result
 ```
+# Reverse Level Order Traversal
+Same as above. Only differences is that result will be a `deque()`, and for each level, we will `appendleft` to the result.
+```
+def traverse(root):
+  result = deque()
+  
+  queue = deque()
+
+  if root is None:
+    return
+
+  queue.append(root)
+
+  while queue:
+    currentSize = len(queue)
+    currentLevel = []
+    for _ in range(currentSize):
+      temp = queue.popleft()
+      currentLevel.append(temp.val)
+      if temp.left is not None:
+        queue.append(temp.left)
+      if temp.right is not None:
+        queue.append(temp.right)
+        
+    result.appendleft(currentLevel)
+
+  return result
+```
