@@ -44,3 +44,29 @@ def find_paths_recursive(root, requiredSum, currentPath, allPaths):
   
   currentPath.pop()
 ```
+# Sum of Path Numbers
+Recursive function adds to the path sum. If the node is a leaf, then return the pathSum to that point, else, continue with the left then right child.
+```
+def find_sum_of_path_numbers(root):
+  
+  if root is None:
+    return None
+  
+ 
+  return find_sum_of_path_numbers_recursive(root, 0)
+
+
+def find_sum_of_path_numbers_recursive(root, pathSum):
+
+  if root is None:
+    return 0
+
+  pathSum = (pathSum * 10) + root.val
+
+  # If this is a leaf node, then return the sum of the path
+  if root.left is None and root.right is None:
+    return pathSum
+
+  # If not leaf, then call recursively on left and right
+  return find_sum_of_path_numbers_recursive(root.left, pathSum) + find_sum_of_path_numbers_recursive(root.right, pathSum)
+```
