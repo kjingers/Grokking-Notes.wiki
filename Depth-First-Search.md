@@ -70,3 +70,27 @@ def find_sum_of_path_numbers_recursive(root, pathSum):
   # If not leaf, then call recursively on left and right
   return find_sum_of_path_numbers_recursive(root.left, pathSum) + find_sum_of_path_numbers_recursive(root.right, pathSum)
 ```
+# Path With Given Sequence
+Just keep track of index of sequence array
+```
+def find_path(root, sequence):
+  
+  return find_path_recursive(root, sequence, 0)
+
+def find_path_recursive(root, sequence, index):
+
+  if root is None:
+    return False
+
+  # If our index is beyond the length of the sequence, or the current node.val
+  # Does not match the next number in the sequence
+  if root.val != sequence[index] or (index >= len(sequence)):
+    return False
+
+  # If leaf node and this node matches the last element of the list
+  if root.left is None and root.right is None and (len(sequence) - 1) == index:
+    return True
+  
+  return find_path_recursive(root.left, sequence, index + 1) or find_path_recursive(root.right, sequence, index + 1)
+
+```
