@@ -114,3 +114,33 @@ def find_level_averages(root):
     result.append(levelSum / float(levelSize))
   return result
 ```
+# Minimum Depth of a Binary Tree
+Minimum depth is a level where a node has no children (is a leaf node).
+```
+def find_minimum_depth(root):
+
+  if root is None:
+    return 0
+
+  currentDepth = 1
+  queue = deque()
+  queue.append(root)
+
+  while queue:
+    currentSize = len(queue)
+    for _ in range(currentSize):
+      node = queue.popleft()
+
+      if not node.left and not node.right:
+        return currentDepth
+      
+      if node.left:
+        queue.append(node.left)
+
+      if node.right:
+        queue.append(node.right)
+
+    currentDepth += 1
+
+  return currentDepth
+```
