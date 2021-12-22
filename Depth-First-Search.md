@@ -19,7 +19,7 @@ def has_path(root, sum):
 Lie above, we use a recursion for our DFS. But for this one, we don't return True when we get a valid path. Instead, we add the path to the `allPaths` list.
 I used a stack to keep track of the current Path. After each node is processed and performs the recusive call on its children, we pop that node's value from the stack.
 
-Time Complexity for this is actually O(n^2). We visit each node which is O(n), and for each leaf, we potentially need to copy the path, which is O(n).
+Time Complexity for this is actually O(n*log(n)). We visit each node which is O(n), and for each leaf, we potentially need to copy the path, which is O(logN) - (this is the maximum number of nodes in a path)
 
 ```
 def find_paths(root, sum):
