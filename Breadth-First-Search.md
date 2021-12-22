@@ -89,3 +89,28 @@ def traverse(root):
     result.append(list(currentLevel))
     leftToRight = not leftToRight
 ```
+# Level Averages in a Binary Tree
+Same as  above except calculating averages
+```
+def find_level_averages(root):
+  result = []
+  queue = deque()
+  if root is None:
+    return
+  queue.append(root)
+  while queue:
+    levelSize = len(queue)
+    levelSum = 0.0
+    for _ in range(levelSize):
+      temp = queue.popleft()
+      levelSum += temp.val
+
+      if temp.left is not None:
+        queue.append(temp.left)
+
+      if temp.right is not None:
+        queue.append(temp.right)
+
+    result.append(levelSum / float(levelSize))
+  return result
+```
