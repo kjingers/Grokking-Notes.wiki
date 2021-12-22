@@ -15,3 +15,30 @@ def has_path(root, sum):
   # Pass in Sum - root.val
   return has_path(root.left, sum - root.val) or has_path(root.right, sum - root.val)
 ```
+# All Paths for a Sum
+Lie above, we use a recursion for our DFS. But for this one, we don't return True when we get a valid path. Instead, we add the path to the `allPaths` list.
+I used a stack to keep track of the current Path. After each node is processed and performs the recusive call on its children, we pop that node's value from the stack.
+
+```
+def find_paths(root, sum):
+  allPaths = []
+  currentPath = deque()
+  find_paths_recursive(root, sum, currentPath, allPaths)
+  
+  return allPaths
+
+def find_paths_recursive(root, requiredSum, currentPath, allPaths):
+
+  if root is None:
+    return
+  
+  currentPath.append(root.val)
+
+  if root.val == requiredSum and root.left is None and root.right is None:
+    allPaths.append(list(currentPath))
+  else:
+    find_paths_recursive(root.left, requiredSum - root.val, currentPath, allPaths)
+    find_paths_recursive(root.right, requiredSum - root.val, currentPath, allPaths)
+  
+  currentPath.pop()
+```
