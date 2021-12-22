@@ -171,3 +171,28 @@ def find_successor(root, key):
 
   return None
 ```
+# Connect Level Order Siblings
+Very similar to above. Just keep track of previous node. Connect previous node to current node. At the start of each level, previous node is set to None, so the last node on each level has a `.next` that remains None.
+```
+def connect_level_order_siblings(root):
+  if root is None:
+    return None
+  
+  queue = deque()
+  queue.append(root)
+  while queue:
+    currentSize = len(queue)
+    previousNode = None
+    for _ in range(currentSize):
+      currentNode = queue.popleft()
+      if previousNode:
+        previousNode.next = currentNode
+      previousNode = currentNode
+
+      if currentNode.left:
+        queue.append(currentNode.left)
+      if currentNode.right:
+        queue.append(currentNode.right)
+      
+  return
+```
