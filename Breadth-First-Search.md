@@ -223,3 +223,28 @@ def connect_all_siblings(root):
 
   return root
 ```
+# Right View of a Binary Tree
+Easy. When you are at the last node for a given level, append it to result.
+```
+def tree_right_view(root):
+  result = []
+  queue = deque()
+  queue.append(root)
+
+  while queue:
+    levelSize = len(queue)
+    for i in range(levelSize):
+      node = queue.popleft()
+
+      if node.left:
+        queue.append(node.left)
+
+      if node.right:
+        queue.append(node.right)
+
+      # If this is the last (rightmost) node of the level
+      if i == (levelSize - 1):
+        result.append(node)
+        
+  return result
+```
