@@ -144,3 +144,30 @@ def find_minimum_depth(root):
 
   return currentDepth
 ```
+# Level Order Successor
+If the current node matches the key, then simply pop the next node to get the successor.
+```
+def find_successor(root, key):
+  if root is None:
+    return None
+  
+  queue = deque()
+  queue.append(root)
+
+  while queue:
+    currentSize = len(queue)
+    for _ in range(currentSize):
+      temp = queue.popleft()
+
+      if temp.left:
+        queue.append(temp.left)
+      if temp.right:
+        queue.append(temp.right)
+      
+      if temp.val is key:
+        successor = queue.popleft()
+        return successor
+
+
+  return None
+```
