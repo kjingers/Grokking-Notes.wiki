@@ -129,3 +129,31 @@ def count_paths_recursive(currentNode, S, currentPath):
   # Return all paths ending in either this node or any nodes in subtree
   return pathCount
 ```
+# Tree Diameter
+This suggested to use a class, so that self.treeDiameter can remain global. This is so it can be updated at each node within the recursive call. We could also pass it in as the first element in a list so that it's passed by reference.
+
+Once the calls get to a leaf node, its children are None and return 0. So the leaf node returns 1. At all nodes on up, the diameter passing through each node is checked (left + right) + 1. And then the maximum child path max(left, right) + 1 is returned to caller.
+
+Rather than the number of edges, this wants us to calculate the number of nodes, which is one greater than the number of edges.
+```
+class TreeDiameter:
+
+  def __init__(self):
+    self.treeDiameter = 0
+
+  def find_diameter(self, root):
+    self.calculate_height(root)
+    return self.treeDiameter
+
+  def calculate_height(self, root):
+    # If leaf, then 0
+    if root is None:
+      return 0
+
+    left = self.calculate_height(root.left)
+    right = self.calculate_height(root.right)
+
+    self.treeDiameter = max(self.treeDiameter, left + right + 1)
+
+    return max(left, right) + 1
+```
