@@ -157,3 +157,35 @@ class TreeDiameter:
 
     return max(left, right) + 1
 ```
+# Max Path Sum
+
+```
+def find_maximum_path_sum(root):
+  max_path = float("-inf")
+
+  def get_max_gain(node):
+
+    nonlocal max_path
+
+    if node is None:
+      return 0
+
+    # If left/right subtree is negative, then just make it 0
+    # We won't use it if its negative
+    max_gain_on_left = max(get_max_gain(node.left), 0)
+    max_gain_on_right = max(get_max_gain(node.right), 0)
+
+    # Calculate max Path Sum where this node is the root
+    max_as_root = node.val + max_gain_on_right + max_gain_on_left
+
+    # Update global max_path
+    max_path = max(max_path, max_as_root)
+
+    # Now we return this node's value, plus left OR right subtree, 
+    # depending on which is greater (since we can only use one).
+    # This is used for path including this node (but not as the root)
+    return node.val + max(max_gain_on_left, max_gain_on_right)
+
+  get_max_gain(root)
+  return max_path
+```
