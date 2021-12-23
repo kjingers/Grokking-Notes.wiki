@@ -1,1 +1,1 @@
-Two Heaps
+Inserting into a sorted list is O(n). Inserting into a heap is O(log(n))
