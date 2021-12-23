@@ -158,6 +158,7 @@ class TreeDiameter:
     return max(left, right) + 1
 ```
 # Max Path Sum
+Similar to above problem. Except instead of calculating height, we calculate sum. The main difference is if get_max_gain(left) or get_max_gain(right) returns a negative number, then we use 0 in the calculating. Because if the subtree is negative, then there is no reason to use them (terminate at current node).
 
 ```
 def find_maximum_path_sum(root):
