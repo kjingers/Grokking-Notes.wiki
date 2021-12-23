@@ -94,3 +94,38 @@ def find_path_recursive(root, sequence, index):
   return find_path_recursive(root.left, sequence, index + 1) or find_path_recursive(root.right, sequence, index + 1)
 
 ```
+# Count Paths for a Sum
+Kinda similar to "All Paths for a Sum" above. For this one, we need to check sum paths too (doesn't have to start with root and doesn't have to end with leaf). So, as each node, we add all the subpaths that equal the sum. We use a for loop to iterate backwards starting with the current node, so that we don't count any path twice (we are checking all the paths that end at the current node). 
+```
+def count_paths(root, S):
+  return count_paths_recursive(root, S, [])
+
+def count_paths_recursive(currentNode, S, currentPath):
+
+  if currentNode is None:
+    return 0
+
+  # Append current node's value to current path
+  currentPath.append(currentNode.val)
+
+  pathCount = 0
+  pathSum = 0
+
+  # Find sum of all sub paths ending with current node
+  for i in range(len(currentPath) - 1, -1, -1):
+    pathSum += currentPath[i]
+
+    if pathSum == S:
+      pathCount += 1
+
+  # Recursively call for left and right children
+  # Add returned pathCounts
+  pathCount += count_paths_recursive(currentNode.left, S, currentPath)
+  pathCount += count_paths_recursive(currentNode.right, S, currentPath)
+
+  # Remove this node's value from recursion stack
+  del currentPath[-1]
+
+  # Return all paths ending in either this node or any nodes in subtree
+  return pathCount
+```
