@@ -121,6 +121,10 @@ class SlidingWindowMedian:
 # Maximum Capital
 Not very obvious to use two heaps. We defintely need a maxHeap to get the project with the greatest profit that we can afford. We also use a minHeap to go through all the projects we can afford and add them to the maxHeap. We do this after every project, since we have increased capital.
 
+Another option found on leetcode discussions is, instead of using a minHeap, we simply use `zip()` to combine and sort based on capital: 
+`pc = sorted(zip(Capital, Profits))`
+Then, we can just loop through and add to maxHeap for each project.
+
 ```
 def find_maximum_capital(capital, profits, numberOfProjects, initialCapital):
 
