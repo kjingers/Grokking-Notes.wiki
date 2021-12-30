@@ -118,3 +118,30 @@ class SlidingWindowMedian:
       heapq._siftup(heap, ind)
       heapq._siftdown(heap, 0, ind)
 ```
+# Maximum Capital
+Not very obvious to use two heaps. We defintely need a maxHeap to get the project with the greatest profit that we can afford. We also use a minHeap to go through all the projects we can afford and add them to the maxHeap. We do this after every project, since we have increased capital.
+
+```
+def find_maximum_capital(capital, profits, numberOfProjects, initialCapital):
+
+  minHeap = []
+  maxHeap = []
+  # Inset all projects capital into minHeap
+  for i in range(len(capital)):
+    heappush(minHeap, (capital[i], i))
+
+  availableCapital = initialCapital
+
+  for _ in range(numberOfProjects):
+
+    while minHeap and minHeap[0][0] <= availableCapital:
+      capital, i = heappop(minHeap)
+      heappush(maxHeap, (-profits[i], i))
+
+    if not maxHeap:
+      break
+
+    availableCapital += -heappop(maxHeap)[0]
+
+  return availableCapital
+```
