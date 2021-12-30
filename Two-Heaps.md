@@ -3,7 +3,9 @@ Inserting into a sorted list is O(n). Inserting into a heap is O(log(n))
 heapq.heapify() is O(n). If there is just one element that is changed, then you can use private function _siftup and _siftdown to run in O(log(n)).
 ```
 _siftdown(heap, startpos, pos)
-'heap' is a heap at all indices >= startpos, except possibly for pos. pos is the index of a leaf with a possibly out-of-order value. Restore the heap invariant.
+'heap' is a heap at all indices >= startpos, except possibly for pos. 
+pos is the index of a leaf with a possibly out-of-order value. 
+Restore the heap invariant.
 
 _siftup(heap, pos)
 ```
