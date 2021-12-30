@@ -1,5 +1,23 @@
 Inserting into a sorted list is O(n). Inserting into a heap is O(log(n))
 
+heapq.heapify() is O(n). If there is just one element that is changed, then you can use private function _siftup and _siftdown to run in O(log(n)).
+```
+_siftdown(heap, startpos, pos)
+'heap' is a heap at all indices >= startpos, except possibly for pos. pos is the index of a leaf with a possibly out-of-order value. Restore the heap invariant.
+
+_siftup(heap, pos)
+```
+
+So to remove:
+```
+h[i] = h[-1]
+h.pop()
+if i < len(h):
+    heapq._siftup(h, i)
+    heapq._siftdown(h, 0, i)
+```
+
+
 # Find the median of a number stream
 The basic idea is you have a maxHeap containing the smaller half of the numbers, and a minHeap containing the larger half of the numbers. So, when you go to get the median, you just need the top of the maxHeap (if odd number of numbers), or top of both heaps for the average (for even number of nums).
 
