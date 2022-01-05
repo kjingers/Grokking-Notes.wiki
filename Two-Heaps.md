@@ -149,3 +149,44 @@ def find_maximum_capital(capital, profits, numberOfProjects, initialCapital):
 
   return availableCapital
 ```
+# Next Interval
+For this one, we can use two Max Heaps: One based on the intervals starts, and another based on the intervals ends. This way, we can loop though, starting with the interval with the highest end, and determine which interval has the next start. We loop though the maxStartHeap until the max start is no longer >= the current interval's end. 
+
+Once we update the result array. We put the next interval back into the maxStartHeap, since it could be the next start for other intervals. We don't need to push other intervals we loop past, since they are guaranteed not to have a closer start than the final one.
+
+```
+def find_next_interval(intervals):
+
+  n = len(intervals)
+  # Default to -1 (no next interval)
+  result = [-1 for x in range(n)]
+  maxStartHeap = []
+  maxEndHeap = []
+
+  # Create both Heaps
+  for i in range(n):
+    heappush(maxStartHeap, (-intervals[i].start, i))
+    heappush(maxEndHeap, (-intervals[i].end, i))
+
+  # Loop though each interval, starting with the highest end,
+  # and determine the next start
+  for _ in range(n):
+    # Get the interval with the highest remaining end
+    topEnd, endIndex = heappop(maxEndHeap)
+
+    if -maxStartHeap[0][0] >= -topEnd:
+      topStart, startIndex = heappop(maxStartHeap)
+
+      # Look through maxStartHeap until ther are no more intervals
+      # with a start >= this end
+      while maxStartHeap and -maxStartHeap[0][0] >= -topEnd:
+        topStart, startIndex = heappop(maxStartHeap)
+      
+      # Update the result array
+      result[endIndex] = startIndex
+      # Push the next interval back into the maxStartHeap, since it could be
+      # the next interval for other intervals
+      heappush(maxStartHeap, (topStart, startIndex))
+
+  return result
+```
