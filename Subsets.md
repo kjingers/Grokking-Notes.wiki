@@ -37,3 +37,44 @@ def main():
 main()
 
 ```
+# Subsets with Duplicates
+Similar to above. The main difference is that we need to check if the current number is the same as the previous number. If so, then we only want to add the current number to the subsets that were added last iteration. We do this by maintaining a `startIdx` and `endIdx` which is the indexes of `subsets` that we add to. If we have a duplicate num, then we set `startIdx = endIdx + 1`, since `endIdx` is pointing to the last subset prior to the added subsets last iteration.
+
+Same Complexity as above.
+```
+def find_subsets(nums):
+  subsets = []
+  subsets.append([])
+  # Sort Input list, so duplicates are next to each other
+  nums.sort()
+  # Start and End Indexes keep track which subsets we will append to
+  # for a given num
+  startIdx, endIdx = 0, 0
+  for i in range(len(nums)):
+    startIdx = 0
+
+    # If current num is the same as previous, then we only want to
+    # append the current num to the subsets we added last iteration.
+    # So, if duplicate, change startIdx to be one after endIdx
+    if i > 0 and nums[i] == nums[i-1]:
+      startIdx = endIdx + 1
+
+    # Now that startIdx is set, we update endIdx to point to the current
+    # last subset (before appending current num)
+    endIdx = len(subsets) - 1
+    for j in range(startIdx, endIdx + 1):
+
+      set1 = list(subsets[j])
+      set1.append(nums[i])
+      subsets.append(set1)
+    
+  return subsets
+
+
+def main():
+
+  print("Here is the list of subsets: " + str(find_subsets([1, 3, 3])))
+  print("Here is the list of subsets: " + str(find_subsets([1, 5, 3, 3])))
+
+main()
+```
