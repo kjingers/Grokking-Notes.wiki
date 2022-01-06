@@ -1,1 +1,1 @@
-Subsets
+This pattern handles permutations and combinations of a given set of elements.
