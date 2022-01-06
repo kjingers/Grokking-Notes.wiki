@@ -78,3 +78,50 @@ def main():
 
 main()
 ```
+# Permutations
+Use of the term "BFS" for this pattern is clearer here since we are using a queue.
+
+## Time complexity
+We know that there are a total of N!N! permutations of a set with ‘N’ numbers. In the algorithm above, we are iterating through all of these permutations with the help of the two ‘for’ loops. In each iteration, we go through all the current permutations to insert a new number in them on line 17 (line 23 for C++ solution). To insert a number into a permutation of size ‘N’ will take O(N), which makes the overall time complexity of our algorithm O(N*N!).
+
+## Space complexity
+All the additional space used by our algorithm is for the result list and the queue to store the intermediate permutations. If you see closely, at any time, we don’t have more than N! permutations between the result list and the queue. Therefore the overall space complexity to store N! permutations each containing N elements will be O(N*N!).
+
+```
+from collections import deque
+
+def find_permutations(nums):
+  result = []
+  permutations = deque()
+  permutations.append([])
+  numsLength = len(nums)
+
+  for currNum in nums:
+    n = len(permutations)
+
+    # For each Permutation we have so far...
+    for _ in range(n):
+      currentPerm = permutations.popleft()
+
+      # Add in all positions (Indexes 0 though len(perm))
+      for i in range(len(currentPerm) + 1):
+        currList = list(currentPerm)
+        currList.insert(i, currNum)
+
+        # If we are at the last num, then add to results
+        # Else, add to permutations queue
+        if len(currList) == numsLength:
+          result.append(currList)
+        else:
+          permutations.append(currList)
+
+  
+  return result
+
+
+def main():
+  print("Here are all the permutations: " + str(find_permutations([1, 3, 5])))
+
+
+main()
+```
