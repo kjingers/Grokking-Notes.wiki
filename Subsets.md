@@ -255,3 +255,9 @@ main()
 ```
 # Different Ways to Add Parentheses
 [Useful Diagram Explanation](https://leetcode.com/problems/different-ways-to-add-parentheses/discuss/1294189/Easy-Solution-Faster-than-100-or-Explained-With-Diagrams)
+
+Base case: If the expression has no symbol, i.e. its a number, then there's nothing to do. Just add to result.
+Recursive case: Split the expression at every symbol and evaluate the parts recursively.
+Why split at every symbol? Because its analogous to adding parantheses. e.g. 1 + 2 * 3
+when split at +, parts are 1 and 2 * 3 which can be written as 1 + (2 * 3)
+when split at *, parts are 1 + 2 and 3 which can be written as (1 + 2) * 3
