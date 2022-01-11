@@ -2,6 +2,12 @@ As we know, whenever we are given a sorted Array or LinkedList or Matrix, and we
 
 ```
 start = 0
-end = len(array) - 1
+end = len(arr) - 1
 middle = start + (end - start) / 2
 ```
+If `key < arr[middle]`:
+```
+end = middle - 1
+```
+If `key > arr[middle]`:
+`start = middle + 1`
