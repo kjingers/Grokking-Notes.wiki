@@ -10,4 +10,6 @@ If `key < arr[middle]`:
 end = middle - 1
 ```
 If `key > arr[middle]`:
-`start = middle + 1`
+```
+start = middle + 1
+```
