@@ -169,6 +169,9 @@ main()
 
 ```
 ## Solution provided
+Really, just needed normal binary search. Don't need to check if we ever find match. Instead, change start even if equal. That way, start will end up as start = end + 1.
+
+Second, just return[start % n] to account for wrap around.
 ```
 def search_next_letter(letters, key):
   n = len(letters)
