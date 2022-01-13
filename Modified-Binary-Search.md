@@ -354,3 +354,4 @@ def search_min_diff_element(arr, key):
 
   return arr[end]
 ```
+# Bitonic (Mountain) Array Maximum
