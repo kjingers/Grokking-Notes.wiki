@@ -604,7 +604,7 @@ main()
 # Count Rotations (w/ Duplicates)
 Similar to above. But have to check the case when `arr[start] == arr[mid] == arr[end]`, because we can't tell which half is sorted. 
 
-Like before we want to increment by 1 and decrement end by 1. But before doing that, we must check to see if start + 1 or end - 1 are the pivot point. I struggle to understand why we need to check this though.
+Like before we want to increment by 1 and decrement end by 1. But before doing that, we must check to see if start + 1 or end - 1 are the pivot point. I struggle to understand why we need to check this though. I think we don't want to exclude the pivot point when we do `start +=1` or `end -= 1`.
 ```
 def count_rotations_with_duplicates(arr):
   start, end = 0, len(arr) - 1
